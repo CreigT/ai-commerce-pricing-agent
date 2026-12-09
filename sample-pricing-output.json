@@ -1,0 +1,539 @@
+[
+  {
+    "id": "prompts-pack-for-ai-tools-for-small-business-jlijdq",
+    "generatedAt": "2026-12-09T17:01:13.547Z",
+    "module": "Pricing Agent v1.0.0",
+    "sponsor": "CREIGNIFICENT LLC",
+    "status": "draft — human review required",
+    "product": {
+      "name": "Prompts Pack for AI Tools for Small Business",
+      "sku": "prompts-pack-for-ai-tools-for-small-business",
+      "sourceId": "prompts-pack-for-ai-tools-for-small-business-6nv786",
+      "source": "Day 3 content package",
+      "listedPrice": 19
+    },
+    "inputs": {
+      "currency": "USD",
+      "unitCost": 3,
+      "shipping": 0,
+      "platformFeePct": 10,
+      "paymentFeePct": 2.9,
+      "fixedFee": 0.3,
+      "targetMarginPct": 60,
+      "floorMarginPct": 30,
+      "position": "match",
+      "competitorPrices": [
+        14.99,
+        19,
+        24.99,
+        29
+      ],
+      "useCharmForTiers": true
+    },
+    "competitors": {
+      "count": 4,
+      "min": 14.99,
+      "median": 21.99,
+      "average": 22,
+      "max": 29
+    },
+    "pricing": {
+      "currency": "USD",
+      "basis": "competitor median × 1 (Match market median)",
+      "breakEven": 3.79,
+      "targetMarginPrice": 12.18,
+      "recommended": 21.99,
+      "charmPrice": 21.99,
+      "discountFloor": 5.78,
+      "maxDiscountPct": 73.72,
+      "unitProfit": 15.85,
+      "marginPct": 72.09
+    },
+    "tiers": [
+      {
+        "tier": "good",
+        "label": "Good",
+        "includes": "Core product only",
+        "price": 14.99,
+        "extraCost": 0,
+        "profit": 9.76,
+        "marginPct": 65.09,
+        "floor": 5.78
+      },
+      {
+        "tier": "better",
+        "label": "Better",
+        "includes": "Core product + bonus templates (recommended)",
+        "price": 21.99,
+        "extraCost": 0,
+        "profit": 15.85,
+        "marginPct": 72.09,
+        "floor": 5.78
+      },
+      {
+        "tier": "best",
+        "label": "Best",
+        "includes": "Everything + extras / priority support",
+        "price": 38.99,
+        "extraCost": 2,
+        "profit": 28.66,
+        "marginPct": 73.51,
+        "floor": 9.29
+      }
+    ],
+    "table": [
+      {
+        "label": "Break-even",
+        "price": 3.79,
+        "fees": 0.79,
+        "cost": 3,
+        "profit": 0,
+        "marginPct": 0.03,
+        "markupPct": 0.04
+      },
+      {
+        "label": "Discount floor (30% margin)",
+        "price": 5.78,
+        "fees": 1.05,
+        "cost": 3,
+        "profit": 1.73,
+        "marginPct": 30.01,
+        "markupPct": 57.81
+      },
+      {
+        "label": "Target margin (60%)",
+        "price": 12.18,
+        "fees": 1.87,
+        "cost": 3,
+        "profit": 7.31,
+        "marginPct": 60.01,
+        "markupPct": 243.63
+      },
+      {
+        "label": "Competitor low",
+        "price": 14.99,
+        "fees": 2.23,
+        "cost": 3,
+        "profit": 9.76,
+        "marginPct": 65.09,
+        "markupPct": 325.21
+      },
+      {
+        "label": "Current listed price",
+        "price": 19,
+        "fees": 2.75,
+        "cost": 3,
+        "profit": 13.25,
+        "marginPct": 69.73,
+        "markupPct": 441.63
+      },
+      {
+        "label": "Recommended",
+        "price": 21.99,
+        "fees": 3.14,
+        "cost": 3,
+        "profit": 15.85,
+        "marginPct": 72.09,
+        "markupPct": 528.44
+      },
+      {
+        "label": "Charm option",
+        "price": 21.99,
+        "fees": 3.14,
+        "cost": 3,
+        "profit": 15.85,
+        "marginPct": 72.09,
+        "markupPct": 528.44
+      },
+      {
+        "label": "Competitor median",
+        "price": 21.99,
+        "fees": 3.14,
+        "cost": 3,
+        "profit": 15.85,
+        "marginPct": 72.09,
+        "markupPct": 528.44
+      },
+      {
+        "label": "Competitor high",
+        "price": 29,
+        "fees": 4.04,
+        "cost": 3,
+        "profit": 21.96,
+        "marginPct": 75.72,
+        "markupPct": 731.97
+      }
+    ],
+    "warnings": [
+      "Your target-margin price $12.18 is below every competitor ($14.99+). You may be leaving money on the table."
+    ],
+    "forInventory": {
+      "sku": "prompts-pack-for-ai-tools-for-small-business",
+      "name": "Prompts Pack for AI Tools for Small Business",
+      "landedUnitCost": 3,
+      "sellPrice": 21.99,
+      "unitProfit": 15.85,
+      "marginPct": 72.09,
+      "discountFloor": 5.78,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "daily-automation-report-1104rx",
+    "generatedAt": "2026-12-09T17:01:13.547Z",
+    "module": "Pricing Agent v1.0.0",
+    "sponsor": "CREIGNIFICENT LLC",
+    "status": "draft — human review required",
+    "product": {
+      "name": "Daily Automation Report",
+      "sku": "daily-automation-report",
+      "sourceId": "daily-automation-report-1u3oq0c",
+      "source": "Day 3 content package",
+      "listedPrice": 24
+    },
+    "inputs": {
+      "currency": "USD",
+      "unitCost": 3,
+      "shipping": 0,
+      "platformFeePct": 10,
+      "paymentFeePct": 2.9,
+      "fixedFee": 0.3,
+      "targetMarginPct": 60,
+      "floorMarginPct": 30,
+      "position": "match",
+      "competitorPrices": [
+        9,
+        12.5,
+        15,
+        18
+      ],
+      "useCharmForTiers": true
+    },
+    "competitors": {
+      "count": 4,
+      "min": 9,
+      "median": 13.75,
+      "average": 13.63,
+      "max": 18
+    },
+    "pricing": {
+      "currency": "USD",
+      "basis": "competitor median × 1 (Match market median)",
+      "breakEven": 3.79,
+      "targetMarginPrice": 12.18,
+      "recommended": 13.75,
+      "charmPrice": 13.99,
+      "discountFloor": 5.78,
+      "maxDiscountPct": 57.96,
+      "unitProfit": 8.68,
+      "marginPct": 63.1
+    },
+    "tiers": [
+      {
+        "tier": "good",
+        "label": "Good",
+        "includes": "Core product only",
+        "price": 9.99,
+        "extraCost": 0,
+        "profit": 5.4,
+        "marginPct": 54.07,
+        "floor": 5.78
+      },
+      {
+        "tier": "better",
+        "label": "Better",
+        "includes": "Core product + bonus templates (recommended)",
+        "price": 13.99,
+        "extraCost": 0,
+        "profit": 8.89,
+        "marginPct": 63.51,
+        "floor": 5.78
+      },
+      {
+        "tier": "best",
+        "label": "Best",
+        "includes": "Everything + extras / priority support",
+        "price": 23.99,
+        "extraCost": 2,
+        "profit": 15.6,
+        "marginPct": 65.01,
+        "floor": 9.29
+      }
+    ],
+    "table": [
+      {
+        "label": "Break-even",
+        "price": 3.79,
+        "fees": 0.79,
+        "cost": 3,
+        "profit": 0,
+        "marginPct": 0.03,
+        "markupPct": 0.04
+      },
+      {
+        "label": "Discount floor (30% margin)",
+        "price": 5.78,
+        "fees": 1.05,
+        "cost": 3,
+        "profit": 1.73,
+        "marginPct": 30.01,
+        "markupPct": 57.81
+      },
+      {
+        "label": "Competitor low",
+        "price": 9,
+        "fees": 1.46,
+        "cost": 3,
+        "profit": 4.54,
+        "marginPct": 50.43,
+        "markupPct": 151.3
+      },
+      {
+        "label": "Target margin (60%)",
+        "price": 12.18,
+        "fees": 1.87,
+        "cost": 3,
+        "profit": 7.31,
+        "marginPct": 60.01,
+        "markupPct": 243.63
+      },
+      {
+        "label": "Recommended",
+        "price": 13.75,
+        "fees": 2.07,
+        "cost": 3,
+        "profit": 8.68,
+        "marginPct": 63.1,
+        "markupPct": 289.21
+      },
+      {
+        "label": "Competitor median",
+        "price": 13.75,
+        "fees": 2.07,
+        "cost": 3,
+        "profit": 8.68,
+        "marginPct": 63.1,
+        "markupPct": 289.21
+      },
+      {
+        "label": "Charm option",
+        "price": 13.99,
+        "fees": 2.1,
+        "cost": 3,
+        "profit": 8.89,
+        "marginPct": 63.51,
+        "markupPct": 296.18
+      },
+      {
+        "label": "Competitor high",
+        "price": 18,
+        "fees": 2.62,
+        "cost": 3,
+        "profit": 12.38,
+        "marginPct": 68.77,
+        "markupPct": 412.6
+      },
+      {
+        "label": "Current listed price",
+        "price": 24,
+        "fees": 3.4,
+        "cost": 3,
+        "profit": 17.6,
+        "marginPct": 73.35,
+        "markupPct": 586.8
+      }
+    ],
+    "warnings": [
+      "Current price $24.00 is ABOVE the competitor range (high $18.00) — expect price resistance."
+    ],
+    "forInventory": {
+      "sku": "daily-automation-report",
+      "name": "Daily Automation Report",
+      "landedUnitCost": 3,
+      "sellPrice": 13.75,
+      "unitProfit": 8.68,
+      "marginPct": 63.1,
+      "discountFloor": 5.78,
+      "currency": "USD"
+    }
+  },
+  {
+    "id": "ai-tools-for-small-business-templates-templates-tmq5e0",
+    "generatedAt": "2026-12-09T17:01:13.547Z",
+    "module": "Pricing Agent v1.0.0",
+    "sponsor": "CREIGNIFICENT LLC",
+    "status": "draft — human review required",
+    "product": {
+      "name": "AI Tools for Small Business Templates Templates",
+      "sku": "ai-tools-for-small-business-templates-templates",
+      "sourceId": "ai-tools-for-small-business-templates-templates-v121b2",
+      "source": "Day 3 content package",
+      "listedPrice": 29
+    },
+    "inputs": {
+      "currency": "USD",
+      "unitCost": 3,
+      "shipping": 0,
+      "platformFeePct": 10,
+      "paymentFeePct": 2.9,
+      "fixedFee": 0.3,
+      "targetMarginPct": 60,
+      "floorMarginPct": 30,
+      "position": "match",
+      "competitorPrices": [
+        27,
+        35,
+        39,
+        49
+      ],
+      "useCharmForTiers": true
+    },
+    "competitors": {
+      "count": 4,
+      "min": 27,
+      "median": 37,
+      "average": 37.5,
+      "max": 49
+    },
+    "pricing": {
+      "currency": "USD",
+      "basis": "competitor median × 1 (Match market median)",
+      "breakEven": 3.79,
+      "targetMarginPrice": 12.18,
+      "recommended": 37,
+      "charmPrice": 36.99,
+      "discountFloor": 5.78,
+      "maxDiscountPct": 84.38,
+      "unitProfit": 28.93,
+      "marginPct": 78.18
+    },
+    "tiers": [
+      {
+        "tier": "good",
+        "label": "Good",
+        "includes": "Core product only",
+        "price": 25.99,
+        "extraCost": 0,
+        "profit": 19.34,
+        "marginPct": 74.4,
+        "floor": 5.78
+      },
+      {
+        "tier": "better",
+        "label": "Better",
+        "includes": "Core product + bonus templates (recommended)",
+        "price": 36.99,
+        "extraCost": 0,
+        "profit": 28.92,
+        "marginPct": 78.18,
+        "floor": 5.78
+      },
+      {
+        "tier": "best",
+        "label": "Best",
+        "includes": "Everything + extras / priority support",
+        "price": 64.99,
+        "extraCost": 2,
+        "profit": 51.31,
+        "marginPct": 78.94,
+        "floor": 9.29
+      }
+    ],
+    "table": [
+      {
+        "label": "Break-even",
+        "price": 3.79,
+        "fees": 0.79,
+        "cost": 3,
+        "profit": 0,
+        "marginPct": 0.03,
+        "markupPct": 0.04
+      },
+      {
+        "label": "Discount floor (30% margin)",
+        "price": 5.78,
+        "fees": 1.05,
+        "cost": 3,
+        "profit": 1.73,
+        "marginPct": 30.01,
+        "markupPct": 57.81
+      },
+      {
+        "label": "Target margin (60%)",
+        "price": 12.18,
+        "fees": 1.87,
+        "cost": 3,
+        "profit": 7.31,
+        "marginPct": 60.01,
+        "markupPct": 243.63
+      },
+      {
+        "label": "Competitor low",
+        "price": 27,
+        "fees": 3.78,
+        "cost": 3,
+        "profit": 20.22,
+        "marginPct": 74.88,
+        "markupPct": 673.9
+      },
+      {
+        "label": "Current listed price",
+        "price": 29,
+        "fees": 4.04,
+        "cost": 3,
+        "profit": 21.96,
+        "marginPct": 75.72,
+        "markupPct": 731.97
+      },
+      {
+        "label": "Charm option",
+        "price": 36.99,
+        "fees": 5.07,
+        "cost": 3,
+        "profit": 28.92,
+        "marginPct": 78.18,
+        "markupPct": 963.94
+      },
+      {
+        "label": "Recommended",
+        "price": 37,
+        "fees": 5.07,
+        "cost": 3,
+        "profit": 28.93,
+        "marginPct": 78.18,
+        "markupPct": 964.23
+      },
+      {
+        "label": "Competitor median",
+        "price": 37,
+        "fees": 5.07,
+        "cost": 3,
+        "profit": 28.93,
+        "marginPct": 78.18,
+        "markupPct": 964.23
+      },
+      {
+        "label": "Competitor high",
+        "price": 49,
+        "fees": 6.62,
+        "cost": 3,
+        "profit": 39.38,
+        "marginPct": 80.37,
+        "markupPct": 1312.63
+      }
+    ],
+    "warnings": [
+      "Your target-margin price $12.18 is below every competitor ($27.00+). You may be leaving money on the table."
+    ],
+    "forInventory": {
+      "sku": "ai-tools-for-small-business-templates-templates",
+      "name": "AI Tools for Small Business Templates Templates",
+      "landedUnitCost": 3,
+      "sellPrice": 37,
+      "unitProfit": 28.93,
+      "marginPct": 78.18,
+      "discountFloor": 5.78,
+      "currency": "USD"
+    }
+  }
+]

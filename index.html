@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing Agent — Day 4 | Autonomous AI Commerce</title>
+  <meta name="description" content="Free, no-key Pricing Agent. Turn cost, fees, target margin and competitor prices into a recommended price, good/better/best tiers, discount floor and break-even — in your browser. Sponsored by CREIGNIFICENT LLC.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:,">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Autonomous AI Commerce — CREIGNIFICENT AI OS">
+  <meta property="og:title" content="Pricing Agent — Day 4 | Autonomous AI Commerce">
+  <meta property="og:description" content="Recommended price, good/better/best tiers, discount floor, break-even and margin table from your costs and competitor prices. Runs fully in your browser. Sponsored by CREIGNIFICENT LLC.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/CreigT/ai-commerce-pricing-agent/main/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pricing Agent — Day 4 of Autonomous AI Commerce. Sponsored by CREIGNIFICENT LLC.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pricing Agent — Day 4 | Autonomous AI Commerce">
+  <meta name="twitter:description" content="Price points, tiers, discount floors and margin tables from cost, fees and competitor prices. No keys, no servers. Sponsored by CREIGNIFICENT LLC.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/CreigT/ai-commerce-pricing-agent/main/og-card.png">
+  <meta name="twitter:image:alt" content="Pricing Agent — Day 4 of Autonomous AI Commerce.">
+
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --card2:#273449; --text:#f1f5f9; --muted:#a8b5c9; --accent:#22d3ee; --primary:#6366f1; --primary-dark:#4f46e5; --warn:#fbbf24; --ok:#4ade80; --bad:#f87171; --line:#334155; }
+    * { box-sizing:border-box; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); margin:0; line-height:1.55; }
+    a { color:var(--accent); }
+    .skip { position:absolute; left:-999px; top:0; background:var(--accent); color:#0f172a; padding:.5rem 1rem; z-index:10; }
+    .skip:focus { left:0; }
+    header { padding:2rem 1rem 1.5rem; text-align:center; background:linear-gradient(135deg,#1e1b4b,#0f172a); }
+    header h1 { margin:.5rem 0 .25rem; font-size:clamp(1.6rem,5vw,2.4rem); }
+    header p { margin:0 auto; max-width:700px; color:var(--muted); }
+    .badge { display:inline-block; background:var(--primary); color:#fff; padding:.2rem .75rem; border-radius:999px; font-size:.8rem; }
+    .container { max-width:1000px; margin:0 auto; padding:1rem; }
+    section.panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.25rem; margin:1.25rem 0; }
+    h2 { margin:0 0 .75rem; font-size:1.25rem; word-break:break-word; }
+    h3 { margin:1rem 0 .4rem; font-size:1rem; color:var(--accent); }
+    label { display:block; margin:.75rem 0 .25rem; font-weight:600; font-size:.92rem; }
+    .hint { color:var(--muted); font-size:.82rem; font-weight:400; }
+    input, select, textarea { width:100%; padding:.6rem; border-radius:6px; border:1px solid var(--line); background:#334155; color:#fff; font:inherit; }
+    textarea { min-height:5.5rem; resize:vertical; }
+    .grid { display:grid; gap:0 1rem; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+    .check { display:flex; gap:.5rem; align-items:center; margin-top:.9rem; font-weight:500; }
+    .check input { width:auto; }
+    button { background:var(--primary); color:#fff; border:none; padding:.65rem 1.1rem; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; }
+    button:hover { background:var(--primary-dark); }
+    button.ghost { background:transparent; border:1px solid var(--primary); }
+    button.ghost:hover { background:var(--card2); }
+    button.small { padding:.3rem .7rem; font-size:.82rem; }
+    .row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; align-items:center; }
+    :focus-visible { outline:3px solid var(--warn); outline-offset:2px; }
+    .pkg { border-left:4px solid var(--accent); }
+    .box { background:#111827; border:1px solid var(--line); border-radius:8px; padding:.75rem; margin:.4rem 0; white-space:pre-wrap; word-break:break-word; }
+    .item { display:flex; gap:.6rem; align-items:center; justify-content:space-between; }
+    .item .box { flex:1; margin:.25rem 0; }
+    .kpis { display:grid; gap:.6rem; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin:.75rem 0; }
+    .kpi { background:#111827; border:1px solid var(--line); border-radius:10px; padding:.7rem .8rem; }
+    .kpi .k { color:var(--muted); font-size:.78rem; display:block; }
+    .kpi .v { font-size:1.35rem; font-weight:700; display:block; }
+    .kpi.main { border-color:var(--accent); }
+    .kpi.main .v { color:var(--accent); }
+    .tiers { display:grid; gap:.6rem; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); }
+    .tier { background:#111827; border:1px solid var(--line); border-radius:10px; padding:.8rem; }
+    .tier .name { font-weight:700; color:var(--accent); }
+    .tier .price { font-size:1.4rem; font-weight:700; display:block; margin:.2rem 0; }
+    .flags { background:#3b2f0b; border:1px solid var(--warn); border-radius:8px; padding:.75rem 1rem; margin:.75rem 0; }
+    .ok { color:var(--ok); }
+    .neg { color:var(--bad); font-weight:600; }
+    #status { min-height:1.4rem; color:var(--ok); font-weight:600; }
+    .tablewrap { overflow-x:auto; max-width:100%; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; }
+    th, td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--accent); }
+    table.money td, table.money th { white-space:nowrap; }
+    table.money td.num, table.money th.num { text-align:right; }
+    #data-card th { width:28%; }
+    code { background:#111827; padding:.1rem .35rem; border-radius:4px; word-break:break-word; }
+    footer { text-align:center; padding:2rem 1rem; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); margin-top:2rem; }
+    footer strong { color:var(--text); }
+    @media (max-width:560px) { .item { flex-direction:column; align-items:stretch; } #data-card th { width:38%; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <span class="badge">Day 4 · Pricing Agent</span>
+    <h1>Pricing Agent</h1>
+    <p>Give it your cost, fees, target margin and competitor prices. Get a recommended price, good/better/best tiers, a discount floor and a margin table — calculated in your browser. No API keys. Nothing is sent anywhere.</p>
+  </header>
+
+  <main id="main" class="container">
+    <section class="panel" aria-labelledby="h-input">
+      <h2 id="h-input">1. Product input</h2>
+
+      <h3>Option A — load from the Day 3 Content Agent or Day 2 Research Agent</h3>
+      <label for="input-json">Paste <code>content-output.json</code> (Day 3 packages) or <code>research-output.json</code> (Day 2) <span class="hint">(array; optional per-item <code>competitorPrices</code> and <code>unitCost</code>)</span></label>
+      <textarea id="input-json" spellcheck="false" placeholder='[{"product":{"name":"...","price":"$19"},"seo":{"slug":"..."}}]  or  [{"name":"...","price":"$19","score":87}]'></textarea>
+      <div class="row">
+        <button type="button" id="btn-load-json" class="ghost">Load pasted JSON</button>
+        <label for="input-file" class="hint" style="margin:0">or choose file:</label>
+        <input type="file" id="input-file" accept=".json,application/json" style="width:auto;max-width:100%">
+        <button type="button" id="btn-sample-content" class="ghost">Load sample (Day 3 packages)</button>
+        <button type="button" id="btn-sample-research" class="ghost">Load sample (Day 2 research)</button>
+      </div>
+      <label for="input-pick">Loaded products <span class="hint">(pick one to fill the form)</span></label>
+      <select id="input-pick"><option value="">— none loaded —</option></select>
+
+      <h3>Option B — manual entry</h3>
+      <form id="price-form" autocomplete="off" novalidate>
+        <div class="grid">
+          <div><label for="f-name">Product name *</label><input id="f-name" required maxlength="120"></div>
+          <div><label for="f-sku">SKU / slug <span class="hint">(optional)</span></label><input id="f-sku" maxlength="80"></div>
+          <div><label for="f-listed">Current / listed price <span class="hint">(optional, checked for losses)</span></label><input id="f-listed" inputmode="decimal" maxlength="15" placeholder="$19"></div>
+          <div><label for="f-cost">Unit cost *</label><input id="f-cost" inputmode="decimal" maxlength="15"></div>
+          <div><label for="f-ship">Shipping / fulfillment per unit</label><input id="f-ship" inputmode="decimal" maxlength="15"></div>
+          <div><label for="f-platform">Platform fee %</label><input id="f-platform" inputmode="decimal" maxlength="8"></div>
+          <div><label for="f-payment">Payment fee %</label><input id="f-payment" inputmode="decimal" maxlength="8"></div>
+          <div><label for="f-fixed">Fixed fee per order</label><input id="f-fixed" inputmode="decimal" maxlength="15"></div>
+          <div><label for="f-margin">Target margin %</label><input id="f-margin" inputmode="decimal" maxlength="8"></div>
+          <div><label for="f-floor">Minimum margin for discounts %</label><input id="f-floor" inputmode="decimal" maxlength="8"></div>
+          <div><label for="f-position">Market position</label><select id="f-position"></select></div>
+        </div>
+        <label for="f-competitors">Competitor prices <span class="hint">(comma or new line separated, up to 20)</span></label>
+        <textarea id="f-competitors" maxlength="600" placeholder="14.99, 19, 24.99, 29"></textarea>
+        <label class="check"><input type="checkbox" id="f-charm"> Use charm prices (e.g. 19.99) for tiers</label>
+        <div class="row">
+          <button type="submit">Calculate pricing</button>
+          <button type="button" id="btn-batch" class="ghost">Price ALL loaded products</button>
+          <button type="button" id="btn-reset" class="ghost">Reset form</button>
+        </div>
+        <p class="hint">“Price ALL” uses the cost, fee and margin values above for every loaded product, plus each item’s own <code>competitorPrices</code> / <code>unitCost</code> if present.</p>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-out">
+      <h2 id="h-out">2. Pricing drafts <span class="hint">(review before changing any live price)</span></h2>
+      <div class="row" style="margin-top:0">
+        <button type="button" id="btn-copy-all" class="ghost">Copy all (Markdown)</button>
+        <button type="button" id="btn-dl-json" class="ghost">Download pricing-output.json</button>
+        <button type="button" id="btn-dl-csv" class="ghost">Download CSV</button>
+        <button type="button" id="btn-dl-md" class="ghost">Download Markdown</button>
+        <button type="button" id="btn-clear" class="ghost">Clear saved</button>
+      </div>
+      <div id="results" aria-live="polite"><p class="hint">Nothing priced yet. Fill in a product and press “Calculate pricing”.</p></div>
+    </section>
+
+    <section class="panel" id="data-card" aria-labelledby="h-data">
+      <h2 id="h-data">Data card</h2>
+      <table>
+        <tr><th scope="row">Module</th><td>Pricing Agent — Day 4 (<code>ai-commerce-pricing-agent</code>)</td></tr>
+        <tr><th scope="row">Inputs</th><td>name, SKU, listed price, unit cost, shipping, platform fee %, payment fee %, fixed fee, target margin %, minimum discount margin %, market position, competitor prices. Or Day 3 content packages / Day 2 <code>research-output.json</code>.</td></tr>
+        <tr><th scope="row">Outputs</th><td>recommended price, charm price, good/better/best tiers, discount floor + max discount %, break-even, margin/profit table, warnings, inventory hints for Day 5. Exports: <code>pricing-output.json</code>, CSV, Markdown.</td></tr>
+        <tr><th scope="row">Method</th><td>Deterministic formulas: price = (cost + fixed fee) ÷ (1 − fee % − margin %); competitor median × position factor; settings in the <code>CONFIG</code> object. No AI model, no network calls.</td></tr>
+        <tr><th scope="row">Storage</th><td>Your browser’s <code>localStorage</code> only (last 20 results). Use “Clear saved” to erase.</td></tr>
+        <tr><th scope="row">Privacy</th><td>No cookies, analytics, accounts or keys. Nothing leaves your device unless you copy or download it.</td></tr>
+        <tr><th scope="row">Limits</th><td>Math is only as good as your cost and fee inputs. Not financial or legal advice; no demand modelling. Output is a draft: it never changes a live price.</td></tr>
+        <tr><th scope="row">License</th><td>MIT. Full card: <code>docs/DATA_CARD.md</code></td></tr>
+        <tr><th scope="row">Owner / sponsor</th><td>Terrence Creig · Sponsored by CREIGNIFICENT LLC</td></tr>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Sponsored by CREIGNIFICENT LLC</strong> · Part of CREIGNIFICENT AI OS — Autonomous AI Commerce</p>
+    <p>Day 4 of the daily build · <a href="https://github.com/CreigT/ai-commerce-pricing-agent">Source on GitHub</a> · MIT License</p>
+  </footer>
+
+  <script>
+    // ==================== EASY CONFIG — every adjustable variable lives here ====================
+    const CONFIG = {
+      moduleName: "Pricing Agent",
+      moduleVersion: "1.0.0",
+      sponsor: "CREIGNIFICENT LLC",
+      storageKey: "aic-pricing-agent-v1",
+      maxSaved: 20,
+      maxItems: 50,                 // products accepted from pasted/uploaded JSON
+      maxFileBytes: 500000,         // 500 KB upload / paste cap
+      maxCompetitors: 20,
+      maxMoney: 1000000,            // any money input above this is rejected
+      maxFeePct: 90,
+      maxMarginPct: 95,
+      currency: "USD",
+      currencySymbol: "$",
+      charmEnding: 0.99,            // charm prices end in .99 (try 0.97 or 0.95)
+      useCharmForTiers: true,
+      feeWarnPct: 25,               // warn when fees eat more than this % of the price
+      defaults: {
+        unitCost: 3.00,
+        shipping: 0,
+        platformFeePct: 10,
+        paymentFeePct: 2.9,
+        fixedFee: 0.30,
+        targetMarginPct: 60,
+        floorMarginPct: 30,
+        position: "match"
+      },
+      positions: {                  // recommended = max(target-margin price, competitor median × factor)
+        budget:  { label: "Budget (below market)", factor: 0.90 },
+        match:   { label: "Match market median",   factor: 1.00 },
+        premium: { label: "Premium (above market)", factor: 1.15 }
+      },
+      tiers: [                      // price = recommended × multiplier (never below the tier's discount floor)
+        { key: "good",   label: "Good",   multiplier: 0.70, extraCost: 0, includes: "Core product only" },
+        { key: "better", label: "Better", multiplier: 1.00, extraCost: 0, includes: "Core product + bonus templates (recommended)" },
+        { key: "best",   label: "Best",   multiplier: 1.75, extraCost: 2, includes: "Everything + extras / priority support" }
+      ],
+      sampleContent: [              // trimmed Day 3 packages (sample-content-output.json) + demo competitor prices
+        { id: "prompts-pack-for-ai-tools-for-small-business-6nv786", product: { name: "Prompts Pack for AI Tools for Small Business", niche: "AI tools for small business", price: "$19" }, seo: { slug: "prompts-pack-for-ai-tools-for-small-business" }, competitorPrices: [14.99, 19, 24.99, 29] },
+        { id: "daily-automation-report-1u3oq0c", product: { name: "Daily Automation Report", niche: "AI tools for small business", price: "$24" }, seo: { slug: "daily-automation-report" }, competitorPrices: [9, 12.5, 15, 18] },
+        { id: "ai-tools-for-small-business-templates-templates-v121b2", product: { name: "AI Tools for Small Business Templates Templates", niche: "AI tools for small business", price: "$29" }, seo: { slug: "ai-tools-for-small-business-templates-templates" }, competitorPrices: [27, 35, 39, 49] }
+      ],
+      sampleResearch: [             // Day 2 research-output.json
+        { name: "prompts Pack for AI tools for small business", description: "AI-researched digital product in the AI tools for small business space focused on prompts. Ready for Content and Pricing Agents.", price: "$19", score: 87, source: "Product Research Agent — Day 2" },
+        { name: "Daily automation Report", description: "AI-researched digital product in the AI tools for small business space focused on automation. Ready for Content and Pricing Agents.", price: "$24", score: 92, source: "Product Research Agent — Day 2" },
+        { name: "AI tools for small business templates Templates", description: "AI-researched digital product in the AI tools for small business space focused on templates. Ready for Content and Pricing Agents.", price: "$29", score: 78, source: "Product Research Agent — Day 2" }
+      ]
+    };
+    // =========================================================================================
+
+    const $ = (id) => document.getElementById(id);
+    const state = { items: [], itemsFrom: "", results: [] };
+
+    /* ---------- helpers ---------- */
+    const clean = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+    const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+    const ceil2 = (n) => Math.ceil(n * 100 - 1e-7) / 100;
+    const money = (n) => (n == null || !isFinite(n) ? "—" : (n < 0 ? "−" : "") + CONFIG.currencySymbol + Math.abs(n).toFixed(2));
+    const pct = (n) => (n == null || !isFinite(n) ? "—" : n.toFixed(1) + "%");
+    function slugify(s) { return clean(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60); }
+    function hash(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0; return h; }
+    function parseNum(v) {                       // "$1,299.50" -> 1299.5 ; "" -> null ; junk -> NaN
+      if (typeof v === "number") return isFinite(v) ? v : NaN;
+      const s = clean(v).replace(/[$€£,\s%]/g, "");
+      if (!s) return null;
+      if (!/^-?\d*\.?\d+$/.test(s)) return NaN;
+      return Number(s);
+    }
+    function num(v, label, def, max) {
+      let n = parseNum(v);
+      if (n === null) n = def;
+      if (n === null || n === undefined) throw new Error(label + " is required.");
+      if (isNaN(n)) throw new Error(label + " must be a number.");
+      if (n < 0) throw new Error(label + " cannot be negative.");
+      if (n > max) throw new Error(label + " is too large (max " + max + ").");
+      return n;
+    }
+    function parseList(v) {
+      const raw = Array.isArray(v) ? v : String(v == null ? "" : v).split(/[,;\n]+/);
+      return raw.map(parseNum).filter(n => n !== null && isFinite(n) && n > 0 && n <= CONFIG.maxMoney).slice(0, CONFIG.maxCompetitors).map(round2);
+    }
+    function median(a) { const s = a.slice().sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+
+    /* ---------- pricing engine ---------- */
+    function charm(price, minOk) {               // nearest X.99 below if it still meets minOk, else next X.99 above
+      const e = CONFIG.charmEnding;
+      if (price < 1) return ceil2(price);
+      let up = round2(Math.floor(price) + e); if (up < price - 1e-9) up = round2(up + 1);
+      const down = round2(up - 1);
+      const useDown = down >= 1 && down >= minOk - 1e-9 && (price - down) < (up - price);
+      return useDown ? down : up;
+    }
+    function metrics(label, price, inp, extraCost) {
+      const fees = price * (inp.platformFeePct + inp.paymentFeePct) / 100 + inp.fixedFee;
+      const cost = inp.unitCost + inp.shipping + (extraCost || 0);
+      const profit = price - fees - cost;
+      return { label, price: round2(price), fees: round2(fees), cost: round2(cost), profit: round2(profit),
+               marginPct: price > 0 ? round2(profit / price * 100) : null, markupPct: cost > 0 ? round2(profit / cost * 100) : null };
+    }
+    function priceForMargin(cost, fixed, feeFrac, marginPct) { return (cost + fixed) / (1 - feeFrac - marginPct / 100); }
+
+    function normalizeInput(raw) {
+      const name = clean(raw.name).slice(0, 120);
+      if (!name) throw new Error("Product name is required.");
+      const inp = {
+        currency: CONFIG.currency,
+        unitCost: num(raw.unitCost, "Unit cost", null, CONFIG.maxMoney),
+        shipping: num(raw.shipping, "Shipping", 0, CONFIG.maxMoney),
+        platformFeePct: num(raw.platformFeePct, "Platform fee %", 0, CONFIG.maxFeePct),
+        paymentFeePct: num(raw.paymentFeePct, "Payment fee %", 0, CONFIG.maxFeePct),
+        fixedFee: num(raw.fixedFee, "Fixed fee", 0, CONFIG.maxMoney),
+        targetMarginPct: num(raw.targetMarginPct, "Target margin %", CONFIG.defaults.targetMarginPct, CONFIG.maxMarginPct),
+        floorMarginPct: num(raw.floorMarginPct, "Minimum discount margin %", CONFIG.defaults.floorMarginPct, CONFIG.maxMarginPct),
+        position: CONFIG.positions[raw.position] ? raw.position : CONFIG.defaults.position,
+        competitorPrices: parseList(raw.competitorPrices),
+        useCharmForTiers: raw.useCharmForTiers !== undefined ? !!raw.useCharmForTiers : CONFIG.useCharmForTiers
+      };
+      const feePct = inp.platformFeePct + inp.paymentFeePct;
+      if (feePct + inp.targetMarginPct >= 100) throw new Error("Fees % + target margin % must be below 100%.");
+      if (inp.floorMarginPct > inp.targetMarginPct) throw new Error("Minimum discount margin cannot be higher than the target margin.");
+      let listed = parseNum(raw.listedPrice);
+      listed = listed !== null && isFinite(listed) && listed > 0 && listed <= CONFIG.maxMoney ? round2(listed) : null;
+      const sku = slugify(raw.sku || name) || "product";
+      return { product: { name, sku, sourceId: clean(raw.sourceId).slice(0, 120), source: clean(raw.source).slice(0, 60) || "manual entry", listedPrice: listed }, inputs: inp };
+    }
+
+    function calculate(raw) {
+      const { product, inputs: inp } = normalizeInput(raw);
+      const S = CONFIG.currencySymbol;
+      const feeFrac = (inp.platformFeePct + inp.paymentFeePct) / 100;
+      const landed = inp.unitCost + inp.shipping;
+      const warnings = [];
+
+      const breakEven = ceil2(priceForMargin(landed, inp.fixedFee, feeFrac, 0));
+      const targetPrice = ceil2(priceForMargin(landed, inp.fixedFee, feeFrac, inp.targetMarginPct));
+      const floor = ceil2(priceForMargin(landed, inp.fixedFee, feeFrac, inp.floorMarginPct));
+
+      const cp = inp.competitorPrices;
+      const comp = cp.length ? { count: cp.length, min: Math.min(...cp), median: round2(median(cp)), average: round2(cp.reduce((a, b) => a + b, 0) / cp.length), max: Math.max(...cp) } : null;
+      let recommended = targetPrice, basis = "target margin (no competitor data)";
+      if (comp) {
+        const anchor = ceil2(comp.median * CONFIG.positions[inp.position].factor);
+        if (anchor >= targetPrice) { recommended = anchor; basis = "competitor median × " + CONFIG.positions[inp.position].factor + " (" + CONFIG.positions[inp.position].label + ")"; }
+        else basis = "target margin (competitor anchor " + S + anchor.toFixed(2) + " is below it)";
+      }
+      const charmPrice = charm(recommended, targetPrice);
+      const maxDiscountPct = round2((1 - floor / recommended) * 100);
+
+      // tiers
+      const tiers = CONFIG.tiers.map(t => {
+        const tFloor = ceil2(priceForMargin(landed + (t.extraCost || 0), inp.fixedFee, feeFrac, inp.floorMarginPct));
+        let price = ceil2(recommended * t.multiplier), clamped = false;
+        if (price < tFloor) { price = tFloor; clamped = true; }
+        if (inp.useCharmForTiers) price = charm(price, tFloor);
+        const m = metrics(t.label, price, inp, t.extraCost);
+        if (clamped) warnings.push(`${t.label} tier raised to its discount floor ${money(price)} so it keeps a ${inp.floorMarginPct}% margin.`);
+        return { tier: t.key, label: t.label, includes: t.includes, price: m.price, extraCost: t.extraCost || 0, profit: m.profit, marginPct: m.marginPct, floor: tFloor };
+      });
+
+      // margin / profit table
+      const table = [
+        metrics("Break-even", breakEven, inp),
+        metrics("Discount floor (" + inp.floorMarginPct + "% margin)", floor, inp),
+        metrics("Target margin (" + inp.targetMarginPct + "%)", targetPrice, inp),
+        metrics("Recommended", recommended, inp),
+        metrics("Charm option", charmPrice, inp)
+      ];
+      if (product.listedPrice !== null) table.push(metrics("Current listed price", product.listedPrice, inp));
+      if (comp) { table.push(metrics("Competitor low", comp.min, inp), metrics("Competitor median", comp.median, inp), metrics("Competitor high", comp.max, inp)); }
+      table.sort((a, b) => a.price - b.price);
+
+      // warnings
+      if (product.listedPrice !== null) {
+        if (product.listedPrice < landed) warnings.push(`Current price ${money(product.listedPrice)} is BELOW unit cost ${money(landed)} — every sale loses money.`);
+        else if (product.listedPrice < breakEven) warnings.push(`Current price ${money(product.listedPrice)} is below break-even ${money(breakEven)} after fees — every sale loses money.`);
+        else if (product.listedPrice < targetPrice) warnings.push(`Current price ${money(product.listedPrice)} misses your ${inp.targetMarginPct}% target margin (needs ${money(targetPrice)}).`);
+      }
+      if (comp) {
+        if (recommended > comp.max) warnings.push(`Recommended ${money(recommended)} is ABOVE the competitor range (${money(comp.min)}–${money(comp.max)}). Justify the premium or lower costs.`);
+        if (targetPrice < comp.min) warnings.push(`Your target-margin price ${money(targetPrice)} is below every competitor (${money(comp.min)}+). You may be leaving money on the table.`);
+        const under = cp.filter(c => c < breakEven);
+        if (under.length) warnings.push(`${under.length} competitor price(s) are below your break-even ${money(breakEven)} — do not match them.`);
+        if (product.listedPrice !== null && product.listedPrice > comp.max) warnings.push(`Current price ${money(product.listedPrice)} is ABOVE the competitor range (high ${money(comp.max)}) — expect price resistance.`);
+        if (charmPrice > comp.max && recommended <= comp.max) warnings.push(`Charm option ${money(charmPrice)} is above the competitor high ${money(comp.max)}.`);
+      } else warnings.push("No competitor prices given — recommendation is based on target margin only.");
+      if (inp.unitCost === 0) warnings.push("Unit cost is 0 — confirm (hosting, tools and your time are real costs).");
+      const feeShare = (recommended * feeFrac + inp.fixedFee) / recommended * 100;
+      if (feeShare > CONFIG.feeWarnPct) warnings.push(`Fees take ${pct(feeShare)} of the recommended price — check platform/payment fees.`);
+
+      const rec = metrics("Recommended", recommended, inp);
+      return {
+        id: product.sku + "-" + hash(product.name + Date.now() + Math.random()).toString(36).slice(0, 6),
+        generatedAt: new Date().toISOString(),
+        module: CONFIG.moduleName + " v" + CONFIG.moduleVersion,
+        sponsor: CONFIG.sponsor,
+        status: "draft — human review required",
+        product,
+        inputs: inp,
+        competitors: comp,
+        pricing: {
+          currency: CONFIG.currency, basis, breakEven, targetMarginPrice: targetPrice, recommended, charmPrice,
+          discountFloor: floor, maxDiscountPct, unitProfit: rec.profit, marginPct: rec.marginPct
+        },
+        tiers, table, warnings,
+        forInventory: { sku: product.sku, name: product.name, landedUnitCost: round2(landed), sellPrice: recommended, unitProfit: rec.profit, marginPct: rec.marginPct, discountFloor: floor, currency: CONFIG.currency }
+      };
+    }
+
+    /* ---------- DOM helpers (textContent only — no innerHTML with user data) ---------- */
+    function el(tag, props, kids) {
+      const n = document.createElement(tag);
+      Object.entries(props || {}).forEach(([k, v]) => { if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else n.setAttribute(k, v); });
+      (kids || []).forEach(k => n.appendChild(k));
+      return n;
+    }
+    function say(msg) { $("status").textContent = msg; }
+    async function copyText(text, label) {
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) {
+        const ta = el("textarea", { "aria-hidden": "true" }); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e2) { say("Copy failed — select the text and copy manually."); ta.remove(); return; }
+        ta.remove();
+      }
+      say("Copied: " + label);
+    }
+    function copyBtn(text, label) {
+      const b = el("button", { type: "button", class: "ghost small", text: "Copy", "aria-label": "Copy " + label });
+      b.addEventListener("click", () => copyText(text, label));
+      return b;
+    }
+    function kpi(k, v, main) {
+      const b = copyBtn(v, k); b.style.marginTop = ".4rem";
+      return el("div", { class: "kpi" + (main ? " main" : "") }, [el("span", { class: "k", text: k }), el("span", { class: "v", text: v }), b]);
+    }
+
+    /* ---------- export ---------- */
+    function toMarkdown(r) {
+      const p = r.pricing, L = [];
+      L.push(`# Pricing — ${r.product.name}`, `*${r.status} · generated ${r.generatedAt} · ${r.module} · Sponsored by ${r.sponsor}*`, "");
+      L.push(`- **Recommended price:** ${money(p.recommended)} (charm option ${money(p.charmPrice)}) — basis: ${p.basis}`);
+      L.push(`- Break-even: ${money(p.breakEven)} · Target-margin price: ${money(p.targetMarginPrice)}`);
+      L.push(`- Discount floor: ${money(p.discountFloor)} (max discount ${pct(p.maxDiscountPct)})`);
+      L.push(`- Unit profit at recommended: ${money(p.unitProfit)} (${pct(p.marginPct)} margin)`);
+      if (r.competitors) L.push(`- Competitors (${r.competitors.count}): low ${money(r.competitors.min)} · median ${money(r.competitors.median)} · high ${money(r.competitors.max)}`);
+      L.push("", "## Tiers", "| Tier | Price | Profit | Margin | Includes |", "|---|---|---|---|---|");
+      r.tiers.forEach(t => L.push(`| ${mdCell(t.label)} | ${money(t.price)} | ${money(t.profit)} | ${pct(t.marginPct)} | ${mdCell(t.includes)} |`));
+      L.push("", "## Margin / profit table", "| Price point | Price | Fees | Cost | Profit | Margin |", "|---|---|---|---|---|---|");
+      r.table.forEach(m => L.push(`| ${mdCell(m.label)} | ${money(m.price)} | ${money(m.fees)} | ${money(m.cost)} | ${money(m.profit)} | ${pct(m.marginPct)} |`));
+      if (r.warnings.length) L.push("", "## Warnings", ...r.warnings.map(w => "- " + w));
+      L.push("");
+      return L.join("\n");
+    }
+    function mdCell(s) { return String(s).replace(/\|/g, "\\|").replace(/[\r\n]+/g, " "); }
+    function csvCell(v) { let s = String(v == null ? "" : v).replace(/"/g, '""'); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s + '"'; }  // block spreadsheet formula injection
+    function toCsv(rs) {
+      const head = ["name", "sku", "source", "listed_price", "unit_cost", "shipping", "fee_pct", "fixed_fee", "target_margin_pct", "break_even", "target_margin_price", "recommended", "charm_price", "discount_floor", "max_discount_pct", "unit_profit", "margin_pct", "good", "better", "best", "competitor_min", "competitor_median", "competitor_max", "warnings", "generated_at"];
+      const tp = (r, k) => { const t = r.tiers.find(x => x.tier === k); return t ? t.price : ""; };
+      const rows = rs.map(r => [r.product.name, r.product.sku, r.product.source, r.product.listedPrice ?? "", r.inputs.unitCost, r.inputs.shipping, round2(r.inputs.platformFeePct + r.inputs.paymentFeePct), r.inputs.fixedFee, r.inputs.targetMarginPct,
+        r.pricing.breakEven, r.pricing.targetMarginPrice, r.pricing.recommended, r.pricing.charmPrice, r.pricing.discountFloor, r.pricing.maxDiscountPct, r.pricing.unitProfit, r.pricing.marginPct,
+        tp(r, "good"), tp(r, "better"), tp(r, "best"), r.competitors ? r.competitors.min : "", r.competitors ? r.competitors.median : "", r.competitors ? r.competitors.max : "", r.warnings.join(" | "), r.generatedAt]);
+      return [head, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n");
+    }
+    function download(name, mime, text) {
+      const url = URL.createObjectURL(new Blob([text], { type: mime }));
+      const a = el("a", { href: url, download: name }); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      say("Downloaded " + name);
+    }
+
+    /* ---------- render ---------- */
+    function moneyTable(rows) {
+      const t = el("table", { class: "money" });
+      const hr = el("tr"); ["Price point", "Price", "Fees", "Cost", "Profit", "Margin", "Markup"].forEach((h, i) => hr.appendChild(el("th", { scope: "col", class: i ? "num" : "", text: h })));
+      t.appendChild(el("thead", {}, [hr]));
+      const tb = el("tbody");
+      rows.forEach(m => {
+        const tr = el("tr");
+        tr.appendChild(el("td", { text: m.label }));
+        [money(m.price), money(m.fees), money(m.cost)].forEach(v => tr.appendChild(el("td", { class: "num", text: v })));
+        tr.appendChild(el("td", { class: "num" + (m.profit < 0 ? " neg" : ""), text: money(m.profit) }));
+        tr.appendChild(el("td", { class: "num" + (m.marginPct < 0 ? " neg" : ""), text: pct(m.marginPct) }));
+        tr.appendChild(el("td", { class: "num", text: pct(m.markupPct) }));
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb);
+      return el("div", { class: "tablewrap" }, [t]);
+    }
+    function renderResult(r, idx) {
+      const p = r.pricing;
+      const root = el("section", { class: "panel pkg", "aria-label": "Pricing for " + r.product.name });
+      root.appendChild(el("h2", { text: r.product.name }));
+      root.appendChild(el("p", { class: "hint", text: `${r.status} · SKU ${r.product.sku} · source: ${r.product.source} · ${new Date(r.generatedAt).toLocaleString()}` }));
+      if (r.warnings.length) {
+        const f = el("div", { class: "flags", role: "note" }, [el("strong", { text: "Warnings — review before using these prices:" })]);
+        const ul = el("ul"); r.warnings.forEach(x => ul.appendChild(el("li", { text: x }))); f.appendChild(ul); root.appendChild(f);
+      } else root.appendChild(el("p", { class: "ok", text: "No warnings — still review before changing a live price." }));
+
+      root.appendChild(el("div", { class: "kpis" }, [
+        kpi("Recommended price", money(p.recommended), true),
+        kpi("Charm option", money(p.charmPrice)),
+        kpi("Discount floor", money(p.discountFloor)),
+        kpi("Break-even", money(p.breakEven)),
+        kpi("Unit profit", money(p.unitProfit)),
+        kpi("Margin", pct(p.marginPct))
+      ]));
+      root.appendChild(el("p", { class: "hint", text: `Basis: ${p.basis}. Max discount from recommended: ${pct(p.maxDiscountPct)}. Target-margin price: ${money(p.targetMarginPrice)}.` + (r.competitors ? ` Competitors (${r.competitors.count}): ${money(r.competitors.min)} – ${money(r.competitors.max)}, median ${money(r.competitors.median)}.` : "") }));
+
+      root.appendChild(el("h3", { text: "Good / Better / Best tiers" }));
+      const tiers = el("div", { class: "tiers" });
+      r.tiers.forEach(t => {
+        const c = el("div", { class: "tier" }, [
+          el("span", { class: "name", text: t.label }),
+          el("span", { class: "price", text: money(t.price) }),
+          el("span", { class: "hint", text: `Profit ${money(t.profit)} · margin ${pct(t.marginPct)}` }),
+          el("div", { class: "hint", text: t.includes })
+        ]);
+        const b = copyBtn(`${t.label}: ${money(t.price)} — ${t.includes}`, t.label + " tier"); b.style.marginTop = ".4rem"; c.appendChild(b);
+        tiers.appendChild(c);
+      });
+      root.appendChild(tiers);
+
+      root.appendChild(el("h3", { text: "Margin / profit table" }));
+      root.appendChild(moneyTable(r.table));
+
+      const row = el("div", { class: "row" });
+      const bMd = el("button", { type: "button", class: "ghost small", text: "Copy this product (Markdown)" });
+      bMd.addEventListener("click", () => copyText(toMarkdown(r), "pricing summary"));
+      const bJson = el("button", { type: "button", class: "ghost small", text: "Download this JSON" });
+      bJson.addEventListener("click", () => download(r.product.sku + "-pricing.json", "application/json", JSON.stringify(r, null, 2)));
+      const bRm = el("button", { type: "button", class: "ghost small", text: "Remove" });
+      bRm.addEventListener("click", () => { state.results.splice(idx, 1); persist(); renderResults(); });
+      [bMd, bJson, bRm].forEach(b => row.appendChild(b));
+      root.appendChild(row);
+      return root;
+    }
+    function renderResults() {
+      const box = $("results"); box.textContent = "";
+      if (!state.results.length) { box.appendChild(el("p", { class: "hint", text: "Nothing priced yet. Fill in a product and press “Calculate pricing”." })); return; }
+      state.results.forEach((r, i) => box.appendChild(renderResult(r, i)));
+    }
+    function persist() {
+      try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(state.results.slice(0, CONFIG.maxSaved))); } catch (e) { /* storage may be disabled */ }
+    }
+    function restore() {
+      try {
+        const s = JSON.parse(localStorage.getItem(CONFIG.storageKey) || "[]");
+        state.results = Array.isArray(s) ? s.filter(r => r && r.product && r.pricing && Array.isArray(r.tiers) && Array.isArray(r.table) && Array.isArray(r.warnings)).slice(0, CONFIG.maxSaved) : [];
+      } catch (e) { state.results = []; }
+    }
+
+    /* ---------- form wiring ---------- */
+    const FIELDS = { name: "name", sku: "sku", listed: "listedPrice", cost: "unitCost", ship: "shipping", platform: "platformFeePct", payment: "paymentFeePct", fixed: "fixedFee", margin: "targetMarginPct", floor: "floorMarginPct", position: "position", competitors: "competitorPrices" };
+    function readForm() {
+      const o = { source: $("f-name").dataset.source || "manual entry", sourceId: $("f-name").dataset.sourceId || "" };
+      Object.entries(FIELDS).forEach(([id, k]) => { o[k] = $("f-" + id).value; });
+      o.useCharmForTiers = $("f-charm").checked;
+      return o;
+    }
+    function writeForm(o) {
+      Object.entries(FIELDS).forEach(([id, k]) => { if (o[k] !== undefined) $("f-" + id).value = Array.isArray(o[k]) ? o[k].join(", ") : String(o[k] == null ? "" : o[k]); });
+      $("f-name").dataset.source = o.source || "manual entry";
+      $("f-name").dataset.sourceId = o.sourceId || "";
+    }
+    function resetForm() {
+      const d = CONFIG.defaults;
+      writeForm({ name: "", sku: "", listedPrice: "", unitCost: d.unitCost.toFixed(2), shipping: d.shipping.toFixed(2), platformFeePct: d.platformFeePct, paymentFeePct: d.paymentFeePct, fixedFee: d.fixedFee.toFixed(2), targetMarginPct: d.targetMarginPct, floorMarginPct: d.floorMarginPct, position: d.position, competitorPrices: "" });
+      $("f-charm").checked = CONFIG.useCharmForTiers; say("");
+    }
+    function fromItem(it) {                       // Day 3 package {product:{name,price},seo:{slug}} or Day 2 {name,price}
+      const isPkg = it.product && typeof it.product === "object";
+      const name = clean(isPkg ? it.product.name : it.name).slice(0, 120);
+      const o = {
+        name, sku: isPkg && it.seo && it.seo.slug ? clean(it.seo.slug) : slugify(name),
+        listedPrice: clean(isPkg ? it.product.price : it.price).slice(0, 15),
+        source: isPkg ? "Day 3 content package" : "Day 2 research",
+        sourceId: clean(it.id).slice(0, 120),
+        competitorPrices: Array.isArray(it.competitorPrices) ? parseList(it.competitorPrices) : []
+      };
+      if (it.unitCost !== undefined && parseNum(it.unitCost) !== null && isFinite(parseNum(it.unitCost))) o.unitCost = parseNum(it.unitCost);
+      return o;
+    }
+    function loadItems(list, from) {
+      if (!Array.isArray(list)) throw new Error("JSON must be an array of products.");
+      const items = list.filter(x => x && typeof x === "object" && clean(x.product && typeof x.product === "object" ? x.product.name : x.name)).slice(0, CONFIG.maxItems);
+      if (!items.length) throw new Error("No products with a “name” (or product.name) field found.");
+      state.items = items; state.itemsFrom = from;
+      const sel = $("input-pick"); sel.textContent = "";
+      sel.appendChild(el("option", { value: "", text: `— ${items.length} loaded (${from}) — choose one —` }));
+      items.forEach((it, i) => { const f = fromItem(it); sel.appendChild(el("option", { value: String(i), text: f.name.slice(0, 80) + (f.listedPrice ? ` (${f.listedPrice})` : "") })); });
+      say(`Loaded ${items.length} product(s) from ${from}. Pick one or press “Price ALL loaded products”.`);
+    }
+    function loadText(text, from) {
+      if (text.length > CONFIG.maxFileBytes) throw new Error("Input too large (500 KB max).");
+      let d; try { d = JSON.parse(text); } catch (e) { throw new Error("That is not valid JSON."); }
+      loadItems(d, from);
+    }
+    function safeRun(fn) { try { fn(); } catch (e) { say("Error: " + e.message); } }
+    function addResult(r) { state.results.unshift(r); state.results = state.results.slice(0, CONFIG.maxSaved); persist(); renderResults(); }
+
+    function init() {
+      Object.entries(CONFIG.positions).forEach(([k, v]) => $("f-position").appendChild(el("option", { value: k, text: v.label })));
+      resetForm(); restore(); renderResults();
+
+      $("price-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        safeRun(() => { addResult(calculate(readForm())); say("Priced. Review the draft below, then copy or export."); });
+      });
+      $("btn-batch").addEventListener("click", () => safeRun(() => {
+        if (!state.items.length) throw new Error("Load Day 3 / Day 2 products first.");
+        const base = readForm(); const out = [];
+        state.items.forEach(it => { const f = fromItem(it); out.push(calculate({ ...base, ...f, competitorPrices: f.competitorPrices })); });
+        out.reverse().forEach(addResult);
+        say(`Priced ${out.length} product(s).`);
+      }));
+      $("btn-reset").addEventListener("click", resetForm);
+      $("btn-sample-content").addEventListener("click", () => safeRun(() => { $("input-json").value = JSON.stringify(CONFIG.sampleContent, null, 2); loadItems(CONFIG.sampleContent, "sample Day 3 packages"); }));
+      $("btn-sample-research").addEventListener("click", () => safeRun(() => { $("input-json").value = JSON.stringify(CONFIG.sampleResearch, null, 2); loadItems(CONFIG.sampleResearch, "sample Day 2 research"); }));
+      $("btn-load-json").addEventListener("click", () => safeRun(() => loadText($("input-json").value, "pasted JSON")));
+      $("input-file").addEventListener("change", (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        if (f.size > CONFIG.maxFileBytes) { say("Error: file too large (500 KB max)."); return; }
+        const r = new FileReader();
+        r.onload = () => safeRun(() => { $("input-json").value = String(r.result); loadText(String(r.result), f.name.slice(0, 60)); });
+        r.onerror = () => say("Error: could not read file.");
+        r.readAsText(f);
+      });
+      $("input-pick").addEventListener("change", (e) => {
+        if (e.target.value === "") return;
+        const f = fromItem(state.items[Number(e.target.value)]);
+        writeForm({ ...f, competitorPrices: f.competitorPrices.join(", ") });
+        say("Form filled. Check unit cost and competitor prices, then press “Calculate pricing”.");
+      });
+      const need = () => { if (!state.results.length) { say("Nothing to export yet."); return false; } return true; };
+      $("btn-copy-all").addEventListener("click", () => need() && copyText(state.results.map(toMarkdown).join("\n---\n\n"), "all pricing (Markdown)"));
+      $("btn-dl-json").addEventListener("click", () => need() && download("pricing-output.json", "application/json", JSON.stringify(state.results, null, 2)));
+      $("btn-dl-csv").addEventListener("click", () => need() && download("pricing-output.csv", "text/csv", toCsv(state.results)));
+      $("btn-dl-md").addEventListener("click", () => need() && download("pricing-output.md", "text/markdown", state.results.map(toMarkdown).join("\n---\n\n")));
+      $("btn-clear").addEventListener("click", () => { state.results = []; try { localStorage.removeItem(CONFIG.storageKey); } catch (e) {} renderResults(); say("Saved pricing cleared."); });
+    }
+    init();
+  </script>
+</body>
+</html>
